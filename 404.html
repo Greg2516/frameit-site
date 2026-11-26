@@ -34,11 +34,25 @@
       <a href="/#faq">Pytania</a>
       <a href="/#kontakt">Kontakt</a>
     </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span></summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="/#jak-to-dziala">Jak to działa</a>
+        <a href="/#ceny">Ceny</a>
+        <a href="/#prywatnosc">Prywatność</a>
+        <a href="/#faq">Pytania</a>
+        <a href="/#kontakt">Kontakt</a>
+        <hr>
+        <a href="/regulamin/">Regulamin</a>
+        <a href="/prywatnosc/">Polityka prywatności</a>
+      </nav>
+    </details>
   </div>
 </header>
 <main id="tresc">
 <section class="legal"><div class="wrap"><h1>Nie ma takiej strony.</h1><p><a href="/">Wróć na stronę główną</a></p></div></section>
 </main>
+<script>document.querySelectorAll('.menu-panel a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});</script>
 <footer class="site-footer">
   <div class="wrap">
     <div>© 2026 FrameIt · Grzegorz Dąbrowski AD-ART IT · NIP 7122937645 · REGON 527202550</div>

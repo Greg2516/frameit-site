@@ -42,7 +42,20 @@ a:hover { color: var(--coral); }
 @media (max-width: 420px) { .brand-tag { font-size: 10.5px; letter-spacing: 0.06em; text-wrap: balance; } }
 .nav { display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
 .nav a { text-decoration: none; }
-@media (max-width: 720px) { .nav { display: none; } }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu .bars, .menu .bars::before, .menu .bars::after { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--ink); position: relative; transition: transform .2s, background .2s; }
+.menu .bars::before, .menu .bars::after { content: ""; position: absolute; left: 0; }
+.menu .bars::before { top: -7px; } .menu .bars::after { top: 7px; }
+.menu[open] .bars { background: transparent; }
+.menu[open] .bars::before { transform: translateY(7px) rotate(45deg); }
+.menu[open] .bars::after { transform: translateY(-7px) rotate(-45deg); }
+.menu-panel { position: absolute; right: 0; top: 54px; width: 240px; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(28,43,45,.14); padding: 8px; display: flex; flex-direction: column; }
+.menu-panel a { text-decoration: none; font-weight: 600; font-size: 16px; padding: 12px 14px; border-radius: 10px; }
+.menu-panel a:hover { background: var(--bg); }
+.menu-panel hr { border: 0; border-top: 1px solid var(--line); margin: 6px 8px; }
+
 
 /* Type */
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; }
@@ -140,6 +153,16 @@ th { background: #F1F1EC; font-weight: 800; }
 .site-footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .site-footer a:hover { color: var(--coral); }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .nav { display: none; }
+  .menu { display: block; }
+  section { padding: 48px 0; }
+  .hero { padding-top: 20px; }
+  .hero .wrap { gap: 16px; }
+  .hero picture { order: -1; max-width: 300px; }
+}
 
 @media print {
   .site-header, .site-footer, .print-btn, .skip { display: none !important; }
