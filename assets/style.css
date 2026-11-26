@@ -38,8 +38,8 @@ a:hover { color: var(--coral); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
 .brand svg { width: 32px; height: 32px; flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-tag { font-size: 13px; font-weight: 600; color: var(--coral); letter-spacing: 0; }
-@media (max-width: 400px) { .brand-tag { font-size: 12px; } }
+.brand-tag { font-size: 12px; font-weight: 800; color: var(--coral); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+@media (max-width: 420px) { .brand-tag { font-size: 10.5px; letter-spacing: 0.06em; text-wrap: balance; } }
 .nav { display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
 .nav a { text-decoration: none; }
 @media (max-width: 720px) { .nav { display: none; } }
